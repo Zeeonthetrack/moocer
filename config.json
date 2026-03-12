@@ -1,0 +1,36 @@
+{
+  "confidence": 0.82,
+  "check_interval": 0.7,
+  "emu_region": [
+    989,
+    96,
+    896,
+    1592
+  ],
+  "popup_region": [
+    1035,
+    289,
+    803,
+    1274
+  ],
+  "tip_region": null,
+  "option_points": {
+    "A": [
+      1104,
+      656
+    ],
+    "B": [
+      1110,
+      811
+    ],
+    "C": [
+      1108,
+      969
+    ],
+    "D": null
+  },
+  "close_point": [
+    1772,
+    366
+  ]
+}
