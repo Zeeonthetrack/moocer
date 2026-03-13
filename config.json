@@ -2,35 +2,64 @@
   "confidence": 0.82,
   "check_interval": 0.7,
   "emu_region": [
-    989,
-    96,
-    896,
-    1592
+    988,
+    93,
+    897,
+    1595
   ],
   "popup_region": [
-    1035,
-    289,
-    803,
-    1274
+    1038,
+    288,
+    799,
+    1279
   ],
   "tip_region": null,
   "option_points": {
     "A": [
-      1104,
-      656
+      1096,
+      682
     ],
     "B": [
-      1110,
-      811
+      1100,
+      852
     ],
     "C": [
-      1108,
-      969
+      1092,
+      978
     ],
     "D": null
   },
   "close_point": [
-    1772,
-    366
-  ]
+    1775,
+    359
+  ],
+  "video_sample_region": [
+    1716,
+    340,
+    123,
+    180
+  ],
+  "video_click_point": [
+    1179,
+    471
+  ],
+  "back_arrow_point": [
+    1023,
+    195
+  ],
+  "confirm_exit_point": [
+    1633,
+    1066
+  ],
+  "course_entry_point": [
+    1448,
+    1194
+  ],
+  "stall_check_interval": 20,
+  "stall_threshold": 180,
+  "refresh_interval": 1800,
+  "video_playing_region": null,
+  "video_playing_template": "video_playing_feature.png",
+  "video_playing_confidence": 0.75,
+  "video_not_playing_retry": 3
 }

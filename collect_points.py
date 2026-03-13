@@ -92,8 +92,64 @@ def main():
     # 5) 关闭按钮
     config["close_point"] = wait_point(
         "close_point",
-        "请把鼠标移到右上角“关闭”按钮上"
+        "请把鼠标移到右上角\u201c关闭\u201d按钮上"
     )
+
+    # ---- 卡住检测 & 恢复相关 ----
+    print("\n=== 以下是视频卡住检测 & 退出重进相关的坐标 ===")
+
+    # 6) 视频像素采样区域
+    config["video_sample_region"] = wait_region(
+        "video_sample_region",
+        "请在视频画面中框出一小块区域（约 30x30 像素），用于检测视频是否在播放。\n"
+        "选在视频内容变化明显的位置（别选纯黑或纯白区域）。"
+    )
+
+    # 7) 视频区域点击位置（用于唤出/隐藏播放控件）
+    config["video_click_point"] = wait_point(
+        "video_click_point",
+        "请把鼠标移到视频画面中央（点击可切换显示/隐藏播放控件的位置）"
+    )
+
+    # 8) 退出箭头点击位置
+    config["back_arrow_point"] = wait_point(
+        "back_arrow_point",
+        "请把鼠标移到播放控件左上角的退出箭头上"
+    )
+
+    # 9) “确定退出”弹窗的确定按钮
+    config["confirm_exit_point"] = wait_point(
+        "confirm_exit_point",
+        "请把鼠标移到\u201c是否确定退出课程播放界面\u201d弹窗的\u201c确定\u201d按钮上"
+    )
+
+    # 10) 主页课程入口
+    config["course_entry_point"] = wait_point(
+        "course_entry_point",
+        "请把鼠标移到主页\u201c我的课程\u201d下面要刷的课程图片上"
+    )
+
+    # 默认参数
+    config["stall_check_interval"] = 20
+    config["stall_threshold"] = 180
+    config["refresh_interval"] = 1800
+
+    # ---- 视频播放态模板检测相关 ----
+    print("\n=== 视频播放态检测配置 ===")
+    print("请先把你截图得到的播放态特征图放到 templates/video_playing_feature.png")
+
+    choose = input("是否单独采集 video_playing_region（仅在该区域内识图）？(y/n): ").strip().lower()
+    if choose == "y":
+        config["video_playing_region"] = wait_region(
+            "video_playing_region",
+            "请框出包含播放态特征图的位置区域（越精确越稳）。"
+        )
+    else:
+        config["video_playing_region"] = None
+
+    config["video_playing_template"] = "video_playing_feature.png"
+    config["video_playing_confidence"] = 0.75
+    config["video_not_playing_retry"] = 3
 
     # 输出
     OUT.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
